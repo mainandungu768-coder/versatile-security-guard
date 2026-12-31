@@ -1,0 +1,1508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Versatile Security Guard</title>
+<style>
+:root {
+  --navy:#10233f; --navy-2:#172f50; --blue:#1769aa; --blue-2:#0f5794;
+  --gold:#c69a45; --bg:#f3f6fa; --white:#fff; --ink:#172437;
+  --muted:#64748b; --border:#dce4ee; --green:#16845b; --shadow:0 8px 24px rgba(16,35,63,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(115deg,var(--navy),#1b4169);color:#fff;padding:23px max(20px,calc((100% - 1180px)/2));border-bottom:3px solid var(--gold)}
+.header-inner{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px}
+.brand-mark{width:46px;height:46px;border:1px solid rgba(255,255,255,.35);border-radius:12px;display:grid;place-items:center;color:#f4d18b;font-weight:800;letter-spacing:1px}
+header h1{margin:0 0 3px;font-size:22px;letter-spacing:1.4px}
+header p{margin:0;color:#d6e2f0;font-size:13px}
+nav{display:flex;gap:7px;padding:12px max(14px,calc((100% - 1180px)/2));background:#fff;border-bottom:1px solid var(--border);overflow-x:auto;position:sticky;top:0;z-index:50;box-shadow:0 3px 12px rgba(16,35,63,.04)}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font-weight:650;font-size:13px;transition:background .15s,transform .15s}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(23,105,170,.22);outline-offset:1px}
+nav button{background:transparent;color:#43536a;white-space:nowrap}
+nav button:hover{background:#edf3f9;color:var(--navy)}
+nav button.active,.primary{background:var(--blue);color:#fff}
+nav button.active{box-shadow:0 3px 9px rgba(23,105,170,.2)}
+.primary:hover{background:var(--blue-2)}
+main{max-width:1180px;margin:auto;padding:26px 20px 40px}
+.page{display:none}.page.active{display:block}
+h2{margin:0 0 18px;color:var(--navy);font-size:23px;letter-spacing:-.3px}
+h3{color:var(--navy);margin:0 0 12px;font-size:16px}
+.page-intro{color:var(--muted);margin:-9px 0 20px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:15px;margin-bottom:20px}
+.card,.panel{background:#fff;border:1px solid var(--border);border-radius:13px;padding:19px;box-shadow:var(--shadow)}
+.card{position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue)}
+.card small{color:var(--muted);font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.45px}
+.card strong{display:block;font-size:29px;line-height:1.2;margin-top:9px;color:var(--navy);font-weight:750}
+.panel{margin-bottom:18px}
+form{display:grid;gap:14px}
+label{display:grid;gap:7px;font-weight:650;font-size:13px;color:#34445b}
+input,select{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+input:focus,select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(23,105,170,.1)}
+input[type=file]{padding:9px}
+.table-wrap{overflow-x:auto;padding:0}
+table{width:100%;border-collapse:collapse;background:#fff;min-width:650px}
+th,td{padding:13px 14px;border-bottom:1px solid var(--border);text-align:left;font-size:13px}
+th{background:#f1f5f9;color:#42536b;font-size:11px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+tbody tr:hover{background:#f8fafc}
+.empty{color:var(--muted);padding:18px}
+.status{color:var(--muted);font-size:13px}
+footer{text-align:center;padding:24px;color:#7b8798;font-size:12px}
+#pamagiMap{min-height:420px}
+#loginScreen{background:linear-gradient(135deg,#0c1b30,#173b60)!important}
+#loginForm{background:#fff!important;color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.28)}
+#loginForm h2{font-size:22px;margin-bottom:4px}
+#loginForm p{color:var(--muted)}
+#loginForm label{color:#34445b}
+#loginForm button{background:var(--blue)!important}
+#calendarGrid button{border:1px solid rgba(16,35,63,.06);font-weight:650}
+@media(min-width:760px){#guardForm,#siteLocationForm{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}#guardForm button,#siteLocationForm button{grid-column:1/-1;justify-self:start;min-width:180px}}
+@media print {
+  body { background:#fff !important; color:#000 !important; }
+  header, nav, footer, main > .page:not(#payroll), #payroll .no-print { display:none !important; }
+  main { max-width:none; margin:0; padding:0; }
+  #payroll { display:block !important; }
+  #payroll .panel { border:0; box-shadow:none; padding:0; margin:0; }
+  #payroll table { min-width:0; width:100%; border-collapse:collapse; }
+  #payroll th, #payroll td { border:1px solid #333; padding:9px 7px; color:#000; font-size:11pt; }
+  #payroll th { background:#eee !important; }
+  #payroll input { border:0; padding:0; color:#000; background:transparent; }
+  #payroll .signature-cell { min-width:130px; height:42px; }
+  #payroll tr.payroll-excluded { display:none !important; }
+  @page { size:A4 landscape; margin:12mm; }
+}
+@media(max-width:650px){header{padding:17px 15px}header h1{font-size:19px}nav{padding:9px 10px}nav button{padding:10px 11px;font-size:12px}main{padding:18px 12px 30px}h2{font-size:21px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card,.panel{padding:14px}.card strong{font-size:25px}th,td{padding:10px;font-size:12px}#pamagiMap{min-height:340px}}
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <div id="loginScreen" style="position:fixed;inset:0;z-index:99999;background:#101827;color:white;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial,sans-serif;">
+  <form id="loginForm" style="background:#1f2937;padding:28px;border-radius:12px;width:100%;max-width:360px;box-sizing:border-box;">
+    <h2 style="margin-top:0;">Versatile Security Guard</h2>
+    <p>Sign in to continue</p>
+    <label for="loginEmail">Email address</label>
+    <input id="loginEmail" type="email" required autocomplete="username" style="display:block;width:100%;box-sizing:border-box;padding:12px;margin:8px 0 16px;">
+    <label for="loginPassword">Password</label>
+    <input id="loginPassword" type="password" required autocomplete="current-password" style="display:block;width:100%;box-sizing:border-box;padding:12px;margin:8px 0 16px;">
+    <button type="submit" style="width:100%;padding:12px;background:#16a34a;color:white;border:0;border-radius:6px;">Sign In</button>
+    <p id="loginMessage" style="overflow-wrap:anywhere;"></p>
+  </form>
+</div>
+<header><div class="header-inner"><div class="brand-mark">VS</div><div><h1>VERSATILE SECURITY GUARD</h1><p>SECURITY OPERATIONS &amp; WORKFORCE MANAGEMENT</p></div></div></header>
+
+<nav aria-label="Main navigation"><button class="active" data-page="dashboard">Overview</button><button data-page="guards">Guards</button><button data-page="attendance">Attendance</button><button data-page="payroll">Payroll</button><button data-page="sitesMap">Client Sites Map</button><button data-page="adminPortal">Admin</button><button data-page="supervisorPortal">Supervisor</button><button data-page="guardPortal">Guard Portal</button></nav>
+
+<section id="adminPortal" class="page">
+  <h2>Administrator Portal</h2>
+  <p class="page-intro">Management overview for your workforce, client deployments and records.</p>
+  <div class="cards">
+    <div class="card"><small>Total Guards</small><strong id="adminTotalGuards">0</strong></div>
+    <div class="card"><small>Active Guards</small><strong id="adminActiveGuards">0</strong></div>
+    <div class="card"><small>Deployment Sites</small><strong id="adminTotalSites">0</strong></div>
+    <div class="card"><small>Attendance Records</small><strong id="adminTotalAttendance">0</strong></div>
+    <div class="card"><small>Payroll Records</small><strong id="adminTotalPayroll">0</strong></div>
+  </div>
+  <div class="panel">
+    <h3>Administrator Dashboard</h3>
+    <p id="adminWelcome">Welcome to Versatile Security Guard Management.</p>
+    <p id="adminSyncStatus" class="status">Waiting for cloud data...</p>
+  </div>
+</section>
+
+<section id="supervisorPortal" class="page">
+  <h2>Supervisor Portal</h2>
+  <div class="panel">
+    <p>Supervisor site management will appear here.</p>
+  </div>
+</section>
+
+<section id="guardPortal" class="page">
+  <h2>Guard Portal</h2>
+  <div class="panel">
+    <p>Guard attendance and personal records will appear here.</p>
+  </div>
+</section>
+  <main>
+  <section id="dashboard" class="page active">
+    <h2>Operations Overview</h2><p class="page-intro">A clear view of your guard workforce, deployments and daily activity.</p>
+    <div class="cards">
+      <div class="card"><small>Total Guards</small><strong id="totalGuards">0</strong></div>
+      <div class="card"><small>Sites Covered</small><strong id="totalSites">0</strong></div>
+      <div class="card"><small>Attendance Records</small><strong id="totalAttendance">0</strong></div>
+    </div>
+    <div class="panel">
+      <h3>Recent Activity</h3>
+      <p id="dashboardMessage">Welcome to Versatile Security Guard.</p>
+      <p class="status">Cloud storage has not been connected yet.</p>
+    </div>
+  </section>
+
+  <section id="guards" class="page">
+    <h2>Guard Management</h2><p class="page-intro">Register, search and maintain your deployed security personnel.</p>
+    <div class="panel">
+      <form id="guardForm">
+        <label>Full Name
+          <input id="guardName" required maxlength="100">
+        </label>
+        <label>Phone Number
+          <input id="guardPhone" type="tel" required maxlength="30">
+        </label>
+        <label>National ID
+          <input id="guardId" required maxlength="30">
+        </label>
+        <label>Deployment Site
+          <input id="guardSite" required maxlength="100">
+        </label>
+        <label>Guard Photo
+  <input id="guardPhoto" type="file" accept="image/*">
+</label>
+        <button class="primary" type="submit">Register Guard</button>
+      </form>
+    </div>
+
+    <h3>Registered Guards</h3>
+    <input
+  type="search"
+  id="guardSearch"
+  placeholder="Search guards by name, phone, ID or site..."
+  style="width:100%; padding:12px; margin-bottom:12px; box-sizing:border-box;"
+>
+    <div class="panel table-wrap">
+      <table>
+        <thead>
+        
+<tr><th>Photo</th><th>Name</th><th>Phone</th><th>National ID</th><th>Site</th><th>Action</th></tr>
+ 
+        </thead>
+        <tbody id="guardRows"></tbody>
+      </table>
+      <p id="guardEmpty" class="empty">No guards registered yet.</p>
+    </div>
+  </section>
+
+  <section id="attendance" class="page">
+    <h2>Attendance Management</h2><p class="page-intro">Record daily duty status and review each guard’s monthly calendar.</p>
+    
+<div class="panel" id="guardCalendarPanel" style="margin-bottom:20px;">
+  <h3 id="calendarGuardName">Guard Attendance Calendar</h3>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+    <button type="button" id="previousMonth">← Previous</button>
+    <strong id="calendarMonth"></strong>
+    <button type="button" id="nextMonth">Next →</button>
+  </div>
+
+  <div id="calendarGrid" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;">
+  </div>
+
+<div id="calendarSummary" style="margin-top:18px;padding:14px;background:#f2f5f9;border-radius:8px;">
+  <h3 style="margin-top:0;">Monthly Attendance Summary</h3>
+
+  <p>🟢 Present: <strong id="presentCount">0</strong> days</p>
+  <p>🔴 Absent: <strong id="absentCount">0</strong> days</p>
+  <p>🟠 On Leave: <strong id="leaveCount">0</strong> days</p>
+  <p>🔵 Off Duty: <strong id="offDutyCount">0</strong> days</p>
+</div>
+
+  <p id="calendarMessage" class="status">
+    Select a guard to view their attendance calendar.
+  </p>
+</div>
+
+    <div class="panel">
+      <form id="attendanceForm">
+        <label>Guard
+          <select id="attendanceGuard" required>
+            <option value="">Select a guard</option>
+          </select>
+        </label>
+        <label>Date
+          <input id="attendanceDate" type="date" required>
+        </label>
+        <label>Status
+          <select id="attendanceStatus" required>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+            <option value="Off Duty">Off Duty</option>
+            <option value="On Leave">On Leave</option>
+          </select>
+        </label>
+        <button class="primary" type="submit">Save Attendance</button>
+      </form>
+    </div>
+
+    <h3>Attendance History</h3>
+    <div class="panel table-wrap">
+      <table>
+        <thead>
+  <tr>
+    <th>Date</th>
+    <th>Guard</th>
+    <th>Status</th>
+    <th>Action</th>
+  </tr>
+</thead>
+        <tbody id="attendanceRows"></tbody>
+      </table>
+      <p id="attendanceEmpty" class="empty">No attendance records yet.</p>
+    </div>
+  </section>
+
+<section id="payroll" class="page">
+  <h2>Salary Payment Register</h2>
+  <p class="page-intro no-print">Prepare one monthly salary register for all registered guards. Names and National ID numbers are taken from Guard Management.</p>
+  <div class="panel">
+    <div class="no-print" style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:18px;">
+      <label style="min-width:190px;">Payroll month
+        <input id="payrollMonth" type="month" required>
+      </label>
+      <button class="primary" type="button" id="savePayroll">Save Salaries</button>
+      <button type="button" id="printPayroll">Print A4 Register</button>
+    </div>
+    <div style="text-align:center;margin:8px 0 18px;">
+      <h2 style="margin:0;font-size:20px;">VERSATILE SECURITY GUARD</h2>
+      <h3 style="margin:4px 0;">MONTHLY SALARY PAYMENT REGISTER</h3>
+      <p id="payrollPeriod" style="margin:0;color:#475569;"></p>
+    </div>
+    <div class="table-wrap">
+      <table id="payrollTable">
+        <thead>
+          <tr><th style="width:45px;">No.</th><th>Full Name</th><th>National ID</th><th>Salary (KSh)</th><th>Guard Signature</th></tr>
+        </thead>
+        <tbody id="payrollRows"></tbody>
+      </table>
+    </div>
+    <p id="payrollEmpty" class="empty" hidden>No guards are registered yet. Add guards in Guard Management first.</p>
+    <p style="margin:18px 0 0;font-size:12px;color:#475569;">I confirm that I have received the salary amount recorded against my name.</p>
+    <p style="margin:22px 0 0;">Employer / authorised signature: ____________________________________ &nbsp;&nbsp; Date: __________________</p>
+    <p class="no-print status" style="margin-top:14px;">Enter salaries, save the register, then print it for handwritten signatures. Saved salary amounts are stored in this browser on this device.</p>
+  </div>
+</section>
+\n<section id="sitesMap" class="page">
+    <h2>Client Sites Map</h2><p class="page-intro">View saved client locations and the number of guards assigned to each site.</p><p class="status">Note: site map locations are currently saved in this browser only; cloud-wide site syncing still needs to be connected.</p>
+    <p>View Versatile Security Guard client sites across Kenya.</p>
+<div class="panel" style="margin-bottom:15px;">
+    <h3>Add Client Site Location</h3>
+    <form id="siteLocationForm">
+        <label>Site Name
+            <input id="mapSiteName" required maxlength="100">
+        </label>
+        <label>Latitude
+            <input id="mapLatitude" type="number" step="any" min="-90" max="90" required>
+        </label>
+        <label>Longitude
+            <input id="mapLongitude" type="number" step="any" min="-180" max="180" required>
+        </label>
+        <button class="primary" type="submit">Save Site Location</button>
+    </form>
+</div>
+  
+    <div id="pamagiMap" style="height:450px; width:100%; border-radius:12px; margin-top:15px;"></div>
+</section>
+  </main>
+
+<footer>Versatile Security Guard</footer>
+
+<script>
+"use strict";
+
+const STORAGE_KEY = "pamagiNewManagerData";
+let appData = { guards: [], attendance: [], siteLocations: [], payroll: [], payrollExcluded: [] };
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && Array.isArray(parsed.guards) &&
+          Array.isArray(parsed.attendance)) {
+        appData = parsed;
+        if (!Array.isArray(appData.payroll)) appData.payroll = [];
+        if (!Array.isArray(appData.payrollExcluded)) appData.payrollExcluded = [];
+      if (!Array.isArray(appData.siteLocations)) {
+    appData.siteLocations = [];
+}
+      }
+    }
+  } catch (error) {
+    console.error("Could not load saved data:", error);
+  }
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  } catch (error) {
+    alert("Could not save data in this browser.");
+    console.error(error);
+  }
+}
+
+function showPage(pageName) {
+  document.querySelectorAll(".page").forEach(function(page) {
+    page.classList.toggle("active", page.id === pageName);
+  });
+  document.querySelectorAll("[data-page]").forEach(function(button) {
+    button.classList.toggle("active", button.dataset.page === pageName);
+  });
+  if (pageName === "payroll") renderPayroll();
+  if (pageName === "sitesMap") {
+    setTimeout(initializePamagiMap, 80);
+  }
+  if (pageName === "adminPortal" && currentProfile) {
+    loadAdminDashboard();
+  }
+}
+
+document.querySelectorAll("[data-page]").forEach(function(button) {
+  button.addEventListener("click", function() {
+    showPage(button.dataset.page);
+  });
+});
+
+let calendarGuardId = "";
+let calendarViewDate = new Date();
+
+function renderGuardCalendar() {
+  const guard = appData.guards.find(function(item) {
+    return String(item.id) === String(calendarGuardId);
+  });
+
+  const grid = document.getElementById("calendarGrid");
+  const message = document.getElementById("calendarMessage");
+  const title = document.getElementById("calendarGuardName");
+
+  grid.replaceChildren();
+
+  if (!guard) {
+    title.textContent = "Guard Attendance Calendar";
+    message.textContent = "Select a guard to view their attendance calendar.";
+    return;
+  }
+
+  title.textContent = guard.name + " — Attendance";
+
+  const monthRecords = appData.attendance.filter(function(item) {
+    return String(item.guardId) === String(guard.id) &&
+      item.date &&
+      item.date.slice(0, 7) ===
+        calendarViewDate.getFullYear() + "-" +
+        String(calendarViewDate.getMonth() + 1).padStart(2, "0");
+  });
+
+  document.getElementById("presentCount").textContent =
+    monthRecords.filter(item => item.status === "Present").length;
+
+  document.getElementById("absentCount").textContent =
+    monthRecords.filter(item => item.status === "Absent").length;
+
+  document.getElementById("leaveCount").textContent =
+    monthRecords.filter(item => item.status === "On Leave").length;
+
+  document.getElementById("offDutyCount").textContent =
+    monthRecords.filter(item => item.status === "Off Duty").length;
+
+  const year = calendarViewDate.getFullYear();
+  const month = calendarViewDate.getMonth();
+
+  document.getElementById("calendarMonth").textContent =
+    calendarViewDate.toLocaleDateString("en-GB", {
+      month: "long",
+      year: "numeric"
+    });
+
+  ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach(function(day) {
+    const cell = document.createElement("div");
+    cell.textContent = day;
+    cell.style.fontWeight = "bold";
+    cell.style.padding = "6px 0";
+    grid.appendChild(cell);
+  });
+
+  const firstDay = new Date(year, month, 1);
+  const startingDay = (firstDay.getDay() + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  for (let i = 0; i < startingDay; i++) {
+    grid.appendChild(document.createElement("div"));
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = year + "-" +
+      String(month + 1).padStart(2, "0") + "-" +
+      String(day).padStart(2, "0");
+
+    const record = appData.attendance.find(function(item) {
+      return String(item.guardId) === String(guard.id) &&
+        item.date === date;
+    });
+
+    const cell = document.createElement("button");
+    cell.type = "button";
+    cell.textContent = day;
+    cell.style.padding = "9px 0";
+    cell.style.minWidth = "0";
+    cell.style.borderRadius = "6px";
+  
+    const statusColors = {
+      "Present": "#bbf7d0",
+      "Absent": "#fecaca",
+      "On Leave": "#fed7aa",
+      "Off Duty": "#bfdbfe"
+    };
+
+    cell.style.background = record
+      ? (statusColors[record.status] || "#d1fae5")
+      : "#edf2f8";
+
+    cell.style.color = "#10233f";
+    cell.title = record ? record.status : "Not marked";
+
+
+    cell.onclick = function() {
+      
+      document.getElementById("attendanceGuard").value = guard.id;
+      document.getElementById("attendanceDate").value = date;
+
+      if (record) {
+        document.getElementById("attendanceStatus").value = record.status;
+      }
+
+      message.textContent =
+        date + (record ? " — " + record.status : " — Not marked") +
+        ". Choose a status in the form below and save.";
+    };
+
+    grid.appendChild(cell);
+  }
+
+  message.textContent =
+    "Green dates have attendance records. Tap any date to mark or update it.";
+}
+
+document.getElementById("previousMonth").onclick = function() {
+  calendarViewDate.setMonth(calendarViewDate.getMonth() - 1);
+  renderGuardCalendar();
+};
+
+document.getElementById("nextMonth").onclick = function() {
+  calendarViewDate.setMonth(calendarViewDate.getMonth() + 1);
+  renderGuardCalendar();
+};
+document.getElementById("attendanceGuard").addEventListener("change", function() {
+  calendarGuardId = this.value;
+  renderGuardCalendar();
+});
+
+function currentPayrollMonth() {
+  const input = document.getElementById("payrollMonth");
+  if (input.value) return input.value;
+  const now = new Date();
+  return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+}
+
+function renderPayroll() {
+  const monthInput = document.getElementById("payrollMonth");
+  if (!monthInput) return;
+  const month = currentPayrollMonth();
+  monthInput.value = month;
+
+  const period = new Date(month + "-01T12:00:00").toLocaleDateString("en-GB", {
+    month: "long", year: "numeric"
+  });
+  document.getElementById("payrollPeriod").textContent = "Payroll period: " + period;
+
+  const rows = document.getElementById("payrollRows");
+  rows.replaceChildren();
+  let includedNumber = 0;
+
+  appData.guards.slice().sort(function(a, b) {
+    return String(a.name || "").localeCompare(String(b.name || ""), "en", { sensitivity: "base" });
+  }).forEach(function(guard) {
+    const exclusionKey = String(guard.id) + "|" + month;
+    const excluded = appData.payrollExcluded.includes(exclusionKey);
+    const saved = appData.payroll.find(function(item) {
+      return String(item.guardId) === String(guard.id) && item.month === month;
+    });
+
+    const row = document.createElement("tr");
+    if (excluded) row.classList.add("payroll-excluded");
+    const numberCell = document.createElement("td");
+    numberCell.textContent = excluded ? "–" : String(++includedNumber);
+    row.appendChild(numberCell);
+
+    const nameCell = document.createElement("td");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = !excluded;
+    checkbox.className = "payroll-include";
+    checkbox.setAttribute("aria-label", "Include " + (guard.name || "guard") + " in this month's payroll");
+    checkbox.style.width = "16px";
+    checkbox.style.height = "16px";
+    checkbox.style.marginRight = "9px";
+    checkbox.addEventListener("change", function() {
+      const key = String(guard.id) + "|" + month;
+      if (checkbox.checked) {
+        appData.payrollExcluded = appData.payrollExcluded.filter(function(item) { return item !== key; });
+      } else if (!appData.payrollExcluded.includes(key)) {
+        appData.payrollExcluded.push(key);
+      }
+      saveData();
+      renderPayroll();
+    });
+    nameCell.appendChild(checkbox);
+    nameCell.appendChild(document.createTextNode(guard.name || ""));
+    row.appendChild(nameCell);
+
+    const idCell = document.createElement("td");
+    idCell.textContent = guard.nationalId || "";
+    row.appendChild(idCell);
+
+    const salaryCell = document.createElement("td");
+    const salaryInput = document.createElement("input");
+    salaryInput.type = "number";
+    salaryInput.min = "0";
+    salaryInput.step = "0.01";
+    salaryInput.inputMode = "decimal";
+    salaryInput.placeholder = "Enter salary";
+    salaryInput.className = "payroll-salary";
+    salaryInput.dataset.guardId = guard.id;
+    salaryInput.value = saved && Number.isFinite(Number(saved.salary)) ? saved.salary : "";
+    salaryInput.disabled = excluded;
+    salaryInput.setAttribute("aria-label", "Salary for " + guard.name);
+    salaryCell.appendChild(salaryInput);
+    row.appendChild(salaryCell);
+
+    const signatureCell = document.createElement("td");
+    signatureCell.className = "signature-cell";
+    row.appendChild(signatureCell);
+    rows.appendChild(row);
+  });
+
+  document.getElementById("payrollEmpty").hidden = appData.guards.length > 0;
+}
+
+document.getElementById("payrollMonth").addEventListener("change", renderPayroll);
+
+document.getElementById("savePayroll").addEventListener("click", function() {
+  const month = currentPayrollMonth();
+  const inputs = document.querySelectorAll("#payrollRows .payroll-salary");
+  let savedCount = 0;
+
+  inputs.forEach(function(input) {
+    const raw = input.value.trim();
+    if (raw === "" || input.disabled) return;
+
+    const salary = Number(raw);
+    if (!Number.isFinite(salary) || salary < 0) return;
+
+    const existingIndex = appData.payroll.findIndex(function(item) {
+      return String(item.guardId) === String(input.dataset.guardId) && item.month === month;
+    });
+
+    const record = {
+      guardId: input.dataset.guardId,
+      month: month,
+      salary: salary
+    };
+
+    if (existingIndex >= 0) {
+      appData.payroll[existingIndex] = record;
+    } else {
+      appData.payroll.push(record);
+    }
+    savedCount++;
+  });
+
+  saveData();
+  alert("Saved salary amounts for " + savedCount + " guard(s) for " + month + ".");
+  renderPayroll();
+});
+
+document.getElementById("printPayroll").addEventListener("click", function() {
+  renderPayroll();
+  window.print();
+});
+
+function renderApp() {
+  document.getElementById("totalGuards").textContent = appData.guards.length;
+
+  const sites = new Set(
+    appData.guards.map(function(guard) {
+      return guard.site.trim().toLowerCase();
+    }).filter(Boolean)
+  );
+  document.getElementById("totalSites").textContent = sites.size;
+  document.getElementById("totalAttendance").textContent =
+    appData.attendance.length;
+
+  const guardRows = document.getElementById("guardRows");
+  guardRows.replaceChildren();
+const searchTerm = document.getElementById("guardSearch").value.trim().toLowerCase();
+
+appData.guards.filter(function(guard) {
+  return [
+    guard.name,
+    guard.phone,
+    guard.nationalId,
+    guard.site
+  ].some(function(value) {
+    return String(value || "").toLowerCase().includes(searchTerm);
+  });
+}).sort(function(a, b) {
+  return String(a.name || "").localeCompare(String(b.name || ""), "en", { sensitivity: "base" });
+}).forEach(function(guard) {
+  
+    const row = document.createElement("tr");
+  const photoCell = document.createElement("td");
+
+if (guard.photo) {
+  const img = document.createElement("img");
+  img.src = guard.photo;
+  img.alt = guard.name;
+  img.style.width = "55px";
+  img.style.height = "55px";
+  img.style.objectFit = "cover";
+  img.style.borderRadius = "50%";
+  photoCell.appendChild(img);
+}
+
+row.appendChild(photoCell);
+  
+    [guard.name, guard.phone, guard.nationalId, guard.site].forEach(function(value, index) {
+      const cell = document.createElement("td");
+
+      if (index === 0) {
+        const nameButton = document.createElement("button");
+        nameButton.type = "button";
+        nameButton.textContent = value;
+        nameButton.style.background = "transparent";
+        nameButton.style.color = "#1769aa";
+        nameButton.style.padding = "4px";
+        nameButton.style.textAlign = "left";
+        nameButton.style.textDecoration = "underline";
+        
+
+        nameButton.onclick = function() {
+          calendarGuardId = guard.id;
+          calendarViewDate = new Date();
+          showPage("attendance");
+          renderGuardCalendar();
+        };
+
+        cell.appendChild(nameButton);
+      } else {
+        cell.textContent = value;
+      }
+
+      row.appendChild(cell);
+    });
+ 
+    const actionCell = document.createElement("td");
+
+    const editButton = document.createElement("button");
+    editButton.textContent = "Edit";
+    editButton.type = "button";
+
+    editButton.onclick = function() {
+      const newName = prompt("Guard name:", guard.name);
+      if (newName === null) return;
+
+      const newPhone = prompt("Guard phone:", guard.phone);
+      if (newPhone === null) return;
+
+      const newId = prompt("National ID:", guard.nationalId);
+      if (newId === null) return;
+
+      const newSite = prompt("Assigned site:", guard.site);
+      if (newSite === null) return;
+
+      guard.name = newName.trim();
+      guard.phone = newPhone.trim();
+      guard.nationalId = newId.trim();
+      guard.site = newSite.trim();
+
+      saveData();
+      renderApp();
+    };
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.type = "button";
+
+deleteButton.onclick = async function() {
+  if (!confirm("Are you sure you want to delete " + guard.name + "?")) {
+    return;
+  }
+
+  try {
+  // Delete this guard's attendance history from the cloud first.
+  if (String(guard.id).indexOf("guard-") !== 0) {
+    const { error: attendanceDeleteError } = await supabaseClient
+      .from("pamagi_manager_attendance")
+      .delete()
+      .eq("guard_id", guard.id);
+
+    if (attendanceDeleteError) {
+      throw attendanceDeleteError;
+    }
+  }
+
+  // Mark the cloud guard as deleted instead of removing it.
+if (String(guard.id).indexOf("guard-") !== 0) {
+  const { data: updatedGuards, error: guardError } =
+    await supabaseClient
+      .from("pamagi_manager_guards")
+      .update({ is_deleted: true })
+      .eq("id", guard.id)
+      .select("id");
+
+  if (guardError) throw guardError;
+
+  if (!updatedGuards || updatedGuards.length === 0) {
+    throw new Error("Could not mark the guard as deleted in the cloud.");
+  }
+}
+
+    // Remove the guard from the local register.
+    appData.guards = appData.guards.filter(function(item) {
+      return String(item.id) !== String(guard.id);
+    });
+
+    // Remove only this guard's attendance history.
+    appData.attendance = appData.attendance.filter(function(item) {
+      return String(item.guardId) !== String(guard.id);
+    });
+
+
+    saveData();
+    renderApp();
+
+    alert("Guard deleted successfully.");
+  } catch (error) {
+    console.error("Could not delete guard:", error);
+    alert("The guard could not be deleted from the cloud. Your local records have been kept. Please try again.");
+  }
+};
+
+
+    actionCell.appendChild(editButton);
+    actionCell.appendChild(deleteButton);
+    row.appendChild(actionCell);
+    guardRows.appendChild(row);
+
+  });
+
+const visibleGuardCount = guardRows.children.length;
+document.getElementById("guardEmpty").hidden = visibleGuardCount > 0;
+document.getElementById("guardEmpty").textContent =
+  visibleGuardCount > 0 ? "" : (searchTerm ? "No matching guards found." : "No guards registered yet.");
+
+  const guardSelect = document.getElementById("attendanceGuard");
+  const selectedValue = guardSelect.value;
+  guardSelect.replaceChildren(new Option("Select a guard", ""));
+  appData.guards.slice().sort(function(a, b) {
+    return String(a.name || "").localeCompare(String(b.name || ""), "en", { sensitivity: "base" });
+  }).forEach(function(guard) {
+    guardSelect.add(new Option(guard.name, guard.id));
+  });
+  if (appData.guards.some(function(guard) {
+    return guard.id === selectedValue;
+  })) {
+    guardSelect.value = selectedValue;
+  }
+  const attendanceRows = document.getElementById("attendanceRows");
+  attendanceRows.replaceChildren();
+
+  appData.attendance.slice().reverse().forEach(function(record) {
+    const guard = appData.guards.find(function(item) {
+      return String(item.id) === String(record.guardId);
+    });
+
+    const row = document.createElement("tr");
+
+    [record.date, guard ? guard.name : "Guard unavailable", record.status]
+      .forEach(function(value) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+
+    const actionCell = document.createElement("td");
+    const deleteButton = document.createElement("button");
+
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.style.background = "#dc2626";
+    deleteButton.style.color = "white";
+
+    deleteButton.onclick = async function() {
+      const confirmed = confirm(
+        "Delete attendance for " +
+        (guard ? guard.name : "this guard") +
+        " on " + record.date + "?"
+      );
+
+      if (!confirmed) return;
+
+      deleteButton.disabled = true;
+      deleteButton.textContent = "Deleting...";
+
+      try {
+      
+const { data: deletedRows, error } = await supabaseClient
+  .from("pamagi_manager_attendance")
+  .delete()
+  .eq("guard_id", record.guardId)
+  .eq("attendance_date", record.date)
+  .select("id");
+
+if (error) throw error;
+
+if (!deletedRows || deletedRows.length === 0) {
+  throw new Error(
+    "No attendance row was deleted in the cloud. Check Supabase permissions."
+  );
+}
+
+          
+        appData.attendance = appData.attendance.filter(function(item) {
+          return !(
+            String(item.guardId) === String(record.guardId) &&
+            item.date === record.date
+          );
+        });
+
+        saveData();
+        renderApp();
+        renderGuardCalendar();
+
+        alert("Attendance history deleted successfully.");
+      } catch (error) {
+        console.error("Attendance deletion failed:", error);
+        alert(
+          "Could not delete attendance from the cloud. " +
+          "No local records were removed. Please check your connection " +
+          "or Supabase permissions and try again."
+        );
+
+        deleteButton.disabled = false;
+        deleteButton.textContent = "Delete";
+      }
+    };
+
+    actionCell.appendChild(deleteButton);
+    row.appendChild(actionCell);
+    attendanceRows.appendChild(row);
+  });
+
+  document.getElementById("attendanceEmpty").hidden =
+    appData.attendance.length > 0;
+ 
+
+  document.getElementById("dashboardMessage").textContent =
+    appData.guards.length
+      ? "Your guard register is ready to manage."
+      : "Register your first guard to get started.";
+}
+
+document.getElementById("guardForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("guardName").value.trim();
+  const phone = document.getElementById("guardPhone").value.trim();
+  const nationalId = document.getElementById("guardId").value.trim();
+  const site = document.getElementById("guardSite").value.trim();
+const photoFile = document.getElementById("guardPhoto").files[0];
+
+let photoData = "";
+
+if (photoFile) {
+  photoData = await new Promise(function(resolve, reject) {
+    const reader = new FileReader();
+    reader.onload = function() {
+      resolve(reader.result);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(photoFile);
+  });
+}
+
+  if (!name || !phone || !nationalId || !site) {
+    alert("Please complete all fields.");
+    return;
+  }
+
+  const duplicate = appData.guards.some(function(guard) {
+    return guard.nationalId === nationalId;
+  });
+  if (duplicate) {
+    alert("A guard with this National ID is already registered.");
+    return;
+  }
+
+  appData.guards.push({
+    id: "guard-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    name: name,
+    phone: phone,
+    nationalId: nationalId,
+    site: site,
+photo: photoData
+  });
+
+  saveData();
+  renderApp();
+  this.reset();
+  alert("Guard registered successfully on this device.");
+});
+
+document.getElementById("attendanceDate").value = (function() {
+  const now = new Date();
+  return now.getFullYear() + "-" +
+    String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    String(now.getDate()).padStart(2, "0");
+})();
+
+document.getElementById("attendanceForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const guardId = document.getElementById("attendanceGuard").value;
+  const date = document.getElementById("attendanceDate").value;
+  const status = document.getElementById("attendanceStatus").value;
+
+  if (!guardId || !date || !status) {
+    alert("Please complete all attendance fields.");
+    return;
+  }
+
+  const existingIndex = appData.attendance.findIndex(function(record) {
+    return record.guardId === guardId && record.date === date;
+  });
+const record = {
+  guardId: guardId,
+  date: date,
+  status: status,
+  _pendingSync: true
+};
+  
+  if (existingIndex >= 0) {
+    appData.attendance[existingIndex] = record;
+  } else {
+    appData.attendance.push(record);
+  }
+
+  saveData();
+  renderApp();
+  renderGuardCalendar();
+  alert("Attendance saved on this device.");
+});
+
+  
+const supabaseUrl = "https://tayckdpdmadofigcuwtb.supabase.co";
+const supabaseKey = "sb_publishable_fM8HHAbaHOamAbEA10nPFA_eNej42Zm";
+
+const supabaseClient = window.supabase.createClient(
+  supabaseUrl,
+  supabaseKey
+);
+let currentProfile = null;
+
+async function loadUserProfile() {
+  const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  if (authError || !user) {
+    throw new Error("User is not authenticated.");
+  }
+
+  const { data, error } = await supabaseClient
+    .from("pamagi_profiles")
+    .select("id, full_name, role, active")
+    .eq("id", user.id)
+    .single();
+
+  if (error) throw error;
+
+  if (!data.active) {
+    await supabaseClient.auth.signOut();
+    throw new Error("Your PAMAGI account is inactive.");
+  }
+
+  currentProfile = data;
+
+  return data;
+}
+async function verifyPamagiAccess() {
+  try {
+    const profile = await loadUserProfile();
+
+    console.log("PAMAGI USER:", profile.full_name);
+    console.log("PAMAGI ROLE:", profile.role);
+
+    return profile;
+  } catch (error) {
+    console.error("PAMAGI access error:", error.message);
+    return null;
+  }
+}
+  
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+const loginScreen = document.getElementById("loginScreen");
+
+loginForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  loginMessage.textContent = "Signing in...";
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    loginMessage.textContent = "Sign-in failed. Check your email and password.";
+    return;
+  }
+
+  loginMessage.textContent = "Syncing your records...";
+const synced = await syncCloudData();
+
+if (synced) {
+  try {
+    const profile = await loadUserProfile();
+
+    loginMessage.textContent = "";
+
+    loginScreen.style.display = "none";
+
+    document.getElementById("dashboardMessage").textContent =
+      "Welcome " + profile.full_name +
+      " — PAMAGI " + profile.role.toUpperCase();
+    if (profile.role && profile.role.toLowerCase() === "admin") {
+      loadAdminDashboard();
+    }
+
+  } catch (error) {
+    loginMessage.textContent = error.message;
+    await supabaseClient.auth.signOut();
+  }
+}
+ else {
+  loginMessage.textContent =
+    "Login successful, but cloud sync failed. Please try again.";
+}
+});
+
+ 
+async function syncCloudData() {
+  try {
+    // Keep a backup of the records on this device.
+    const localGuards = [...appData.guards];
+    const localAttendance = [...appData.attendance];
+
+    // Read the guards already stored in the cloud.
+    const { data: cloudGuards, error: guardsError } =
+      await supabaseClient
+        .from("pamagi_manager_guards")
+        .select("*");
+
+    if (guardsError) throw guardsError;
+
+    const guardIdMap = {};
+
+    // Match local guards to cloud guards, or upload new ones.
+    for (const guard of localGuards) {
+      let cloudGuard = cloudGuards.find(function(item) {
+        return guard.nationalId &&
+          item.national_id === guard.nationalId;
+      });
+
+      if (!cloudGuard) {
+        cloudGuard = cloudGuards.find(function(item) {
+          return item.name === guard.name &&
+            item.phone === (guard.phone || null) &&
+            item.site === (guard.site || null);
+        });
+      }
+if (cloudGuard && cloudGuard.is_deleted === true) {
+  guardIdMap[guard.id] = null;
+  continue;
+}
+      if (!cloudGuard) {
+        const { data, error } = await supabaseClient
+          .from("pamagi_manager_guards")
+          .insert({
+            name: guard.name,
+            phone: guard.phone || null,
+            national_id: guard.nationalId || null,
+            site: guard.site || null
+          })
+          .select()
+          .single();
+
+        if (error) throw error;
+        cloudGuard = data;
+        cloudGuards.push(cloudGuard);
+      }
+
+      guardIdMap[guard.id] = cloudGuard.id;
+      
+      // Upload a local guard photo to cloud storage.
+      if (guard.photo && !cloudGuard.photo) {
+        let photoUrl = guard.photo;
+
+        if (guard.photo.startsWith("data:image/")) {
+          const commaIndex = guard.photo.indexOf(",");
+          const mimeMatch = guard.photo.match(
+            /^data:(image\/[^;]+);base64,/
+          );
+
+          if (commaIndex < 0 || !mimeMatch) {
+            throw new Error("The guard photo format is invalid.");
+          }
+
+          const mimeType = mimeMatch[1];
+          const extension = mimeType === "image/jpeg"
+            ? "jpg"
+            : (mimeType.split("/")[1] || "png").replace("svg+xml", "svg");
+
+          const filePath =
+            cloudGuard.id + "-" + Date.now() + "." + extension;
+
+          const base64Data = guard.photo.slice(commaIndex + 1);
+          const photoBytes = Uint8Array.from(
+            atob(base64Data),
+            function(character) {
+              return character.charCodeAt(0);
+            }
+          );
+
+          const { error: uploadError } = await supabaseClient
+            .storage
+            .from("guard-photos")
+            .upload(filePath, photoBytes, {
+              contentType: mimeType
+            });
+
+          if (uploadError) throw uploadError;
+
+          const { data: publicUrlData } = supabaseClient
+            .storage
+            .from("guard-photos")
+            .getPublicUrl(filePath);
+
+          photoUrl = publicUrlData.publicUrl;
+        }
+
+        const { error: photoUpdateError } = await supabaseClient
+          .from("pamagi_manager_guards")
+          .update({ photo: photoUrl })
+          .eq("id", cloudGuard.id);
+
+        if (photoUpdateError) throw photoUpdateError;
+
+        cloudGuard.photo = photoUrl;
+        guard.photo = photoUrl;
+      }
+
+    }
+
+    // Read attendance already stored in the cloud.
+    const { data: cloudAttendance, error: attendanceError } =
+      await supabaseClient
+        .from("pamagi_manager_attendance")
+        .select("*");
+
+    if (attendanceError) throw attendanceError;
+
+    // Upload local attendance without duplicating matching records.
+    for (const record of localAttendance) {
+          if (record._pendingSync !== true) continue;
+     const matchingCloudGuard = cloudGuards.find(function(g) {
+  return g.id === record.guardId && g.is_deleted !== true;
+});
+
+const cloudGuardId = guardIdMap[record.guardId] ||
+  (matchingCloudGuard ? record.guardId : null);
+
+      if (!cloudGuardId) continue;
+
+      const existing = cloudAttendance.find(function(item) {
+        return item.guard_id === cloudGuardId &&
+          item.attendance_date === record.date;
+      });
+
+      if (existing) {
+        if (existing.status !== record.status) {
+          const { error } = await supabaseClient
+            .from("pamagi_manager_attendance")
+            .update({ status: record.status })
+            .eq("id", existing.id);
+
+          if (error) throw error;
+          existing.status = record.status;
+        }
+      } else {
+        const { data, error } = await supabaseClient
+          .from("pamagi_manager_attendance")
+          .insert({
+            guard_id: cloudGuardId,
+            attendance_date: record.date,
+            status: record.status
+          })
+          .select()
+          .single();
+
+        if (error) throw error;
+        cloudAttendance.push(data);
+      }
+    }
+
+    // Refresh the app with the combined cloud records.
+    const { data: finalGuards, error: finalGuardsError } =
+      await supabaseClient
+        .from("pamagi_manager_guards")
+        .select("*");
+
+    if (finalGuardsError) throw finalGuardsError;
+
+    const { data: finalAttendance, error: finalAttendanceError } =
+      await supabaseClient
+        .from("pamagi_manager_attendance")
+        .select("*");
+
+    if (finalAttendanceError) throw finalAttendanceError;
+const activeFinalGuards = finalGuards.filter(function(g) {
+  return g.is_deleted !== true;
+});
+appData.guards = activeFinalGuards.map(function(g) {
+
+  var localGuard = localGuards.find(function(item) {
+    return (
+      (g.national_id && item.nationalId === g.national_id) ||
+      (item.name === g.name &&
+       item.phone === (g.phone || "") &&
+       item.site === (g.site || ""))
+    );
+  });
+
+  return {
+    id: g.id,
+    name: g.name,
+    phone: g.phone || "",
+    nationalId: g.national_id || "",
+    site: g.site || "",
+  photo: g.photo || (localGuard ? (localGuard.photo || "") : "") 
+  };
+});
+
+    appData.attendance = finalAttendance.map(function(a) {
+      return {
+        guardId: a.guard_id,
+        date: a.attendance_date,
+        status: a.status
+      };
+    });
+
+    saveData();
+    renderApp();
+    return true;
+  } catch (error) {
+    console.error("Pamagi cloud sync failed:", error);
+    return false;
+  }
+}
+ 
+supabaseClient.auth.getSession().then(async function(result) {
+  if (result.data.session) {
+    const synced = await syncCloudData();
+
+    if (synced) {
+      loginScreen.style.display = "none";
+      loadUserProfile().then(function(profile) {
+        if (profile.role && profile.role.toLowerCase() === "admin") loadAdminDashboard();
+      }).catch(function(error) { console.error("Profile load failed:", error); });
+    } else {
+      loginScreen.style.display = "block";
+      loginMessage.textContent =
+        "Cloud sync failed. Please sign in again.";
+    }
+  }
+});
+
+async function loadAdminDashboard() {
+  try {
+    const [
+      guardsResult,
+      sitesResult,
+      attendanceResult,
+      payrollResult
+    ] = await Promise.all([
+      supabaseClient
+        .from("pamagi_manager_guards")
+        .select("id, is_deleted"),
+
+      supabaseClient
+        .from("pamagi_sites")
+        .select("id"),
+
+      supabaseClient
+        .from("pamagi_manager_attendance")
+        .select("id"),
+
+      supabaseClient
+        .from("pamagi_payroll")
+        .select("id")
+    ]);
+
+    if (guardsResult.error) throw guardsResult.error;
+    if (sitesResult.error) throw sitesResult.error;
+    if (attendanceResult.error) throw attendanceResult.error;
+    if (payrollResult.error) throw payrollResult.error;
+
+    const guards = guardsResult.data || [];
+
+    // Exclude soft-deleted guards from the current workforce total.
+    // Keep their Supabase records untouched for history/audit purposes.
+    const currentGuards = guards.filter(g => g.is_deleted !== true);
+
+    document.getElementById("adminTotalGuards").textContent =
+      currentGuards.length;
+
+    document.getElementById("adminActiveGuards").textContent =
+      currentGuards.length;
+
+    document.getElementById("adminTotalSites").textContent =
+      sitesResult.data.length;
+
+    document.getElementById("adminTotalAttendance").textContent =
+      attendanceResult.data.length;
+
+    document.getElementById("adminTotalPayroll").textContent =
+      payrollResult.data.length;
+
+    document.getElementById("adminWelcome").textContent =
+      "Welcome " + (currentProfile?.full_name || "Administrator");
+
+    document.getElementById("adminSyncStatus").textContent =
+      "Dashboard successfully connected to Supabase.";
+
+  } catch (error) {
+    console.error("Admin dashboard error:", error);
+
+    document.getElementById("adminSyncStatus").textContent =
+      "Could not load dashboard data. Check your permissions.";
+  }
+}
+
+
+loadData();
+  document.getElementById("guardSearch").addEventListener("input", function() {
+  renderApp();
+});
+renderApp();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+let pamagiLeafletMap = null;
+let pamagiSiteMarkers = [];
+
+function displayPamagiSites() {
+    if (!pamagiLeafletMap) return;
+
+    pamagiSiteMarkers.forEach(function(marker) {
+        pamagiLeafletMap.removeLayer(marker);
+    });
+    pamagiSiteMarkers = [];
+
+    appData.siteLocations.forEach(function(site) {
+        let guardCount = appData.guards.filter(function(guard) {
+            return (guard.site || "").trim().toLowerCase() === site.name.trim().toLowerCase();
+        }).length;
+
+        let marker = L.marker([site.latitude, site.longitude]).addTo(pamagiLeafletMap);
+
+        let popup = document.createElement("div");
+        let heading = document.createElement("strong");
+        heading.textContent = site.name;
+
+        let details = document.createElement("p");
+        details.textContent = "Guards assigned: " + guardCount;
+
+        popup.appendChild(heading);
+        popup.appendChild(details);
+        marker.bindPopup(popup);
+
+        pamagiSiteMarkers.push(marker);
+    });
+    if (pamagiSiteMarkers.length > 0) {
+        const markerGroup = L.featureGroup(pamagiSiteMarkers);
+        pamagiLeafletMap.fitBounds(markerGroup.getBounds().pad(0.18), { maxZoom: 12 });
+    }
+}
+
+function initializePamagiMap() {
+    if (pamagiLeafletMap) {
+        pamagiLeafletMap.invalidateSize();
+        displayPamagiSites();
+        return;
+    }
+
+    pamagiLeafletMap = L.map("pamagiMap").setView([0.0236, 37.9062], 6);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(pamagiLeafletMap);
+
+    displayPamagiSites();
+}
+
+document.querySelector('button[data-page="sitesMap"]').addEventListener("click", function() {
+    initializePamagiMap();
+});
+
+document.getElementById("siteLocationForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("mapSiteName").value.trim();
+    let latitude = Number(document.getElementById("mapLatitude").value);
+    let longitude = Number(document.getElementById("mapLongitude").value);
+
+    if (!name || !Number.isFinite(latitude) || !Number.isFinite(longitude) ||
+        latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
+        alert("Please enter a valid site name, latitude and longitude.");
+        return;
+    }
+
+    let existingSite = appData.siteLocations.find(function(site) {
+        return site.name.toLowerCase() === name.toLowerCase();
+    });
+
+    if (existingSite) {
+        existingSite.latitude = latitude;
+        existingSite.longitude = longitude;
+    } else {
+        appData.siteLocations.push({
+            name: name,
+            latitude: latitude,
+            longitude: longitude
+        });
+    }
+
+    saveData();
+    displayPamagiSites();
+    this.reset();
+
+    alert("Client site location saved successfully.");
+});
+</script>
+</body>
+</html>
